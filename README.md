@@ -20,7 +20,7 @@ Then add an instance of InternetData under **Settings** > **Integrations**, with
 
 | Command | Answers |
 |---|---|
-| `!ip ip=8.8.8.8` | An address's location, network, company and abuse contact, each detection as a tag, and a DBotScore: Suspicious for a VPN, a proxy or a Tor exit |
+| `!ip ip=8.8.8.8` | An address's location, the venue its network serves, its network, company and abuse contact, each detection as a tag, and a DBotScore: Suspicious for a VPN, a proxy or a Tor exit |
 | `!internetdata-asn-lookup asn=AS15169` | An AS by its number: its name, country, registry and how many prefixes and peers it has |
 | `!internetdata-domain-lookup domain=github.com` | A domain: whether it's registered and which DNS records it has |
 
