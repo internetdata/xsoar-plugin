@@ -2,7 +2,7 @@
 
 [![license](https://img.shields.io/github/license/internetdata/xsoar-plugin)](LICENSE)
 
-The [InternetData](https://internetdata.io/?utm_source=readme&utm_medium=referral&utm_campaign=xsoar-plugin) pack for Palo Alto's Cortex XSOAR and XSIAM. It enriches IP indicators through the standard `ip` command, with each address's location, network, company and abuse contact and whether it's a VPN, a proxy, a Tor exit or hosting, and looks up an AS or a domain.
+The [InternetData](https://internetdata.io/?utm_source=readme&utm_medium=referral&utm_campaign=xsoar-plugin) pack for Palo Alto's Cortex XSOAR and XSIAM. It enriches IP indicators through the standard `ip` command, with each address's location, network, company and abuse contact and whether it's a VPN, a proxy, a Tor node or hosting, and looks up an AS or a domain.
 
 ## Getting Started
 
@@ -20,7 +20,7 @@ Then add an instance of InternetData under **Settings** > **Integrations**, with
 
 | Command | Answers |
 |---|---|
-| `!ip ip=8.8.8.8` | An address's location, the venue its network serves, its network, company and abuse contact, each detection as a tag, and a DBotScore: Suspicious for a VPN, a proxy or a Tor exit |
+| `!ip ip=8.8.8.8` | An address's location, the venue its network serves, its network, company and abuse contact, each detection as a tag, and a DBotScore: Suspicious for a VPN, a proxy or a Tor node |
 | `!internetdata-asn-lookup asn=AS15169` | An AS by its number: its name, country, registry and how many prefixes and peers it has |
 | `!internetdata-domain-lookup domain=github.com` | A domain: whether it's registered and which DNS records it has |
 
