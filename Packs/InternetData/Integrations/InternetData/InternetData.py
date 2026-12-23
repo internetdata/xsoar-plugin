@@ -258,7 +258,6 @@ def main() -> None:  # pragma: no cover
         else:
             raise NotImplementedError(f"{command} is not implemented.")
     except Exception as e:
-        demisto.debug(traceback.format_exc())
         return_error(f"Failed to run {command}: {e}", error=e)
 
 
