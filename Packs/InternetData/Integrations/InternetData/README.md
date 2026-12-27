@@ -249,8 +249,7 @@ Returns an IP address's location, the venue its network serves, its network, com
             "network": "185.220.101.0-185.220.101.31",
             "validated": false,
             "unvalidated_since": ""
-        },
-        "cap_reached": false
+        }
     }
 }
 ```
@@ -394,8 +393,7 @@ Returns an IP address's location, the venue its network serves, its network, com
             "network": "8.8.8.0-8.8.8.255",
             "validated": true,
             "unvalidated_since": ""
-        },
-        "cap_reached": false
+        }
     }
 }
 ```
@@ -460,8 +458,7 @@ Returns an autonomous system's name, country, registry, allocation date and doma
         "tier1": false,
         "num_upstreams": 11,
         "num_peers": 419,
-        "num_downstreams": 18,
-        "cap_reached": false
+        "num_downstreams": 18
     }
 }
 ```
@@ -532,7 +529,7 @@ Returns whether a domain is registered and which DNS records it has.
                 }
             }
         ],
-        "cohosted_domains": {
+        "reverse_ip": {
             "ip": "140.82.121.4",
             "total": 28,
             "domains": [
@@ -568,8 +565,7 @@ Returns whether a domain is registered and which DNS records it has.
             "type": "hosting",
             "country": "US"
         },
-        "disposable": {},
-        "cap_reached": false
+        "disposable": {}
     }
 }
 ```
