@@ -66,7 +66,7 @@ def raise_api_error(response: requests.Response) -> None:
         wait = response.headers.get("Retry-After")
         if wait:
             seconds = f"{wait} seconds" if wait.isdigit() else "a minute"
-            raise DemistoException(f"InternetData is answering too many lookups at once for this API key. Try again in {seconds}.")
+            raise DemistoException(f"This API key is over its rate limit at InternetData. Try again in {seconds}.")
         raise DemistoException(
             "Your InternetData organization has used its quota, so the lookup was refused. Lookups resume when the quota resets."
         )
