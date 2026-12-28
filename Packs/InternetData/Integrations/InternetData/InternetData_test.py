@@ -138,6 +138,17 @@ def test_ip_refusals(client, requests_mock, status, body, message):
         ip_command(client, {"ip": "8.8.8.8"})
 
 
+@pytest.mark.parametrize("wait, message", [("7", "Try again in 7 seconds"), ("Mon, 28 Dec 2026 10:00:00 GMT", "in a minute")])
+def test_ip_rate_limit_is_no_quota(client, requests_mock, wait, message):
+    """Given a 429 that names a wait, when ip runs, then it says when to try again and never that the quota is used up."""
+    headers = {"Retry-After": wait}
+    requests_mock.get(f"{BASE_URL}8.8.8.8", status_code=429, json={"error": "too many requests"}, headers=headers)
+
+    with pytest.raises(DemistoException, match=message) as raised:
+        ip_command(client, {"ip": "8.8.8.8"})
+    assert "quota" not in str(raised.value)
+
+
 @pytest.mark.parametrize("value", ["AS15169", "as15169", "15169", "AS 15169"])
 def test_asn_lookup(client, requests_mock, value):
     """Given an AS number in any of its usual forms, when the ASN lookup runs, then it asks for that number."""
