@@ -100,9 +100,11 @@ def provider(raw: dict[str, Any], flag: str) -> str:
 
 def venue(raw: dict[str, Any]) -> str:
     """The venue the address's network serves (an airport, a hotel, a campus) and its kind, where the plan answers it."""
-    place = raw.get("place")
-    if raw.get("is_place") is not True or not isinstance(place, dict) or not place.get("name"):
+    if raw.get("is_place") is not True:
         return ""
+    place = raw.get("place")
+    if not isinstance(place, dict) or not place.get("name"):
+        return "Yes (the key's plan doesn't name it)"
     kind = (place.get("category") or "").replace("_", " ")
     return f"{place['name']} ({kind})" if kind else place["name"]
 

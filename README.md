@@ -6,13 +6,7 @@ The [InternetData](https://internetdata.io/?utm_source=readme&utm_medium=referra
 
 ## Getting Started
 
-The pack goes to the Cortex Marketplace through a pull request to [`demisto/content`](https://github.com/demisto/content). Until it's listed there, install it on your own instance with Palo Alto's `demisto-sdk`, with `DEMISTO_BASE_URL` and `DEMISTO_API_KEY` set for that instance:
-
-```console
-git clone --depth 1 https://github.com/internetdata/xsoar-plugin
-cd xsoar-plugin
-demisto-sdk upload -i Packs/InternetData
-```
+Open **Marketplace** in Cortex XSOAR, search for InternetData and install the pack. [Its page in the Cortex Marketplace](https://cortex.marketplace.pan.dev/marketplace/details/InternetData/) shows what it holds.
 
 Then add an instance of InternetData under **Settings** > **Integrations**, with an API key from [app.internetdata.io/api/keys](https://app.internetdata.io/api/keys?utm_source=readme&utm_medium=referral&utm_campaign=xsoar-plugin). A free key, with no card, answers the basics; a [paid plan](https://internetdata.io/pricing?utm_source=readme&utm_medium=referral&utm_campaign=xsoar-plugin), at the volume you need, adds the rest. The instance's **Test** button reads the key's details and spends no lookup.
 
@@ -28,7 +22,7 @@ Each command's context paths and an example answer are in the [integration's REA
 
 ## Development
 
-The pack keeps `demisto/content`'s layout, so its folder is what the pull request adds. Its unit tests, ruff, `demisto-sdk validate` and markdownlint run against a pinned checkout of `demisto/content`, in Docker.
+The pack keeps `demisto/content`'s layout, so its folder is what a pull request there changes. Its unit tests, ruff, `demisto-sdk validate` and markdownlint run against a pinned checkout of `demisto/content`, in Docker.
 
 ## Other Integrations
 

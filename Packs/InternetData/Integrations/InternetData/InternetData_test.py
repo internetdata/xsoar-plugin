@@ -206,7 +206,7 @@ def test_domain_lookup_not_a_domain(client):
 def test_ip_place_shows_the_venue(client, requests_mock):
     """
     Given an address whose network serves a venue, when ip runs, then the War Room names the venue and its kind,
-    and an address that serves none shows no place.
+    an address that serves none shows no place, and a plan that leaves the name out says so.
     """
     campus = util_load_json("ip_relay.json") | {
         "is_place": True,
@@ -214,9 +214,12 @@ def test_ip_place_shows_the_venue(client, requests_mock):
     }
     requests_mock.get(f"{BASE_URL}128.112.0.1", json=campus)
     requests_mock.get(f"{BASE_URL}104.28.228.77", json=util_load_json("ip_relay.json") | {"is_place": False, "place": {}})
+    unnamed = {key: value for key, value in util_load_json("ip_relay.json").items() if key != "place"} | {"is_place": True}
+    requests_mock.get(f"{BASE_URL}104.28.228.78", json=unnamed)
 
-    [venue, none] = ip_command(client, {"ip": "128.112.0.1,104.28.228.77"})
+    [venue, none, hidden] = ip_command(client, {"ip": "128.112.0.1,104.28.228.77,104.28.228.78"})
 
     assert "| Princeton University (university) |" in venue.readable_output
     assert venue.outputs["place"]["name"] == "Princeton University"
     assert "Place" not in none.readable_output
+    assert "| Yes (the key's plan doesn't name it) |" in hidden.readable_output

@@ -77,11 +77,11 @@ Returns an IP address's location, the venue its network serves, its network, com
 | InternetData.IP.is_pubproxy | Boolean | Whether the address is an open public proxy. Absent when the key's plan leaves out the proxy checks. |
 | InternetData.IP.is_hosting | Boolean | Whether the address belongs to a hosting provider. Absent when the key's plan leaves out the hosting check. |
 | InternetData.IP.is_anycast | Boolean | Whether the address is announced from many places at once. |
-| InternetData.IP.is_place | Boolean | Whether the address's network serves a venue, such as an airport, a hotel or a campus. Absent when the key's plan leaves out the place. |
+| InternetData.IP.is_place | Boolean | Whether the address's network serves a venue, such as an airport, a hotel or a campus. Absent when the key's plan leaves it out. |
 | InternetData.IP.vpn.provider_name | String | The VPN provider's name, empty when the range is unattributed. |
 | InternetData.IP.location.country | String | The two-letter code of the country the address is in. |
 | InternetData.IP.location.city | String | The city the address is in. |
-| InternetData.IP.place.name | String | The venue the address's network serves, empty when it serves none. |
+| InternetData.IP.place.name | String | The venue the address's network serves. Empty when it serves none, and absent when the key's plan leaves out the name. |
 | InternetData.IP.place.category | String | The kind of venue, such as airport, hotel or university. |
 | InternetData.IP.asn.asn | Number | The autonomous system number announcing the address. |
 | InternetData.IP.asn.name | String | The name of the autonomous system. |
